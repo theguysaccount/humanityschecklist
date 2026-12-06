@@ -264,6 +264,7 @@ def site_footer():
       <a href="/blog/">Blog</a>
       <a href="/questions/">Questions</a>
       <a href="{REPO}">Open source on GitHub</a>
+      <a href="https://mylastwill.org/?src=humanityschecklist">Free nonprofit wills at MyLastWill.org</a>
       <a href="https://charitology.com">Grew out of Charitology, the study of charity</a>
     </nav>
   </div>
@@ -389,7 +390,7 @@ def build_index(page_head, page_body):
             {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Humanity's Checklist",
              "description": description, "inLanguage": "en", "publisher": ORG},
             {**ORG, "@id": SITE + "/#organization", "logo": SITE + "/icon-512.png",
-             "sameAs": [REPO, "https://charitology.com", "https://redefinestatus.com"]},
+             "sameAs": [REPO, "https://charitology.com", "https://redefinestatus.com", "https://mylastwill.org"]},
             {"@type": "VideoObject", "name": VIDEO["title"], "description": VIDEO["description"],
              "thumbnailUrl": [VIDEO["poster"], SITE + "/og/home.png"], "contentUrl": VIDEO["url"],
              "uploadDate": "2026-10-26", "duration": f"PT{VIDEO['seconds']}S", "width": VIDEO["width"],
