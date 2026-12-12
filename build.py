@@ -247,6 +247,7 @@ def site_header(current=""):
       {link("/whitepaper/", "Whitepaper")}
       {link("/blog/", "Blog")}
       {link("/questions/", "Questions")}
+      {link("/lead", "Lead")}
       <a class="nav-join" href="/">The checklist</a>
     </nav>
   </div>
@@ -263,6 +264,7 @@ def site_footer():
       <a href="/whitepaper/">Whitepaper</a>
       <a href="/blog/">Blog</a>
       <a href="/questions/">Questions</a>
+      <a href="/lead">Lead a beachhead</a>
       <a href="{REPO}">Open source on GitHub</a>
       <a href="https://mylastwill.org/?src=humanityschecklist">Free nonprofit wills at MyLastWill.org</a>
       <a href="https://charitology.com">Grew out of Charitology, the study of charity</a>
@@ -348,13 +350,34 @@ PAGE_CSS = """
 .feature h2 { font-family: var(--font-display); font-weight: 800; font-stretch: 74%; font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.1rem); line-height: 1.04; }
 .feature h2 a { color: inherit; text-decoration-color: var(--bloom); text-underline-offset: 5px; }
 .feature p { color: var(--ink-2); }
+
+/* Lead Steward Funnel */
+.lead-section { padding-block: clamp(28px, 4vw, 52px); border-top: 1px solid var(--rule); }
+.lead-section .wrap { display: grid; gap: 22px; }
+.lead-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+@media (min-width: 720px) { .lead-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lead-card { display: grid; gap: 12px; align-content: start; padding: 24px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--card); }
+.lead-card h2 { font-family: var(--font-display); font-weight: 800; font-stretch: 76%; font-size: clamp(1.45rem, 1.2rem + .8vw, 1.85rem); line-height: 1.06; }
+.lead-card p { color: var(--ink-2); }
+.lead-card .btn-row { margin-top: 6px; }
+.lead-sources { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 720px) { .lead-sources { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .lead-sources { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lead-source { display: grid; gap: 6px; padding: 18px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); }
+.lead-source h3 { font-family: var(--font-display); font-weight: 750; font-stretch: 80%; font-size: 1.25rem; line-height: 1.12; }
+.lead-source p { color: var(--ink-2); font-size: 1rem; }
+.lead-faq { display: grid; gap: 12px; max-width: 72ch; }
+.lead-faq details { padding: 16px 18px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); }
+.lead-faq summary { cursor: pointer; font-family: var(--font-display); font-weight: 750; font-stretch: 82%; font-size: 1.2rem; line-height: 1.2; }
+.lead-faq details p { margin-top: 10px; color: var(--ink-2); }
 </style>
 """
 
 
 def shell(page_head, title, description, path, json_ld, current, main_html, og_type="website", extra="", image="home"):
     return (head(title, description, path, json_ld, og_type, extra, image) + page_head + PAGE_CSS
-            + '<script defer src="https://rsio.org/vital.js"></script>\n'
+            + '<script defer src="https://rsio.org/vital.js" data-site="humanityschecklist.org"></script>\n'
+            + '<script defer src="https://rsio-capi.cuelayer.workers.dev/p.js?site=humanityschecklist.org" data-site="humanityschecklist.org"></script>\n'
             + "</head>\n<body>\n" + site_header(current) + main_html + site_footer() + "</body>\n</html>\n")
 
 
@@ -381,8 +404,8 @@ def split_page(source):
 
 def build_index(page_head, page_body):
     description = (
-        "Every world problem grows from a few sources. Humanity's Checklist names the six and the "
-        "beachhead that flips each one, and asks: what if $5 million, spent systemically, was all it took?"
+        "Every world problem traces to six root causes. Humanity's Checklist pairs each with a "
+        "buildable beachhead: what if $5 million could flip all six?"
     )
     json_ld = {
         "@context": "https://schema.org",
@@ -405,8 +428,143 @@ def build_index(page_head, page_body):
         ],
     }
     doc = head("Humanity's Checklist | Six Root Causes of World Problems", description, "/", json_ld, image="home", video=True) + page_head
-    doc += '\n<script defer src="https://rsio.org/vital.js"></script>\n</head>\n<body>' + page_body + "\n</body>\n</html>\n"
+    doc += ('\n<script defer src="https://rsio.org/vital.js" data-site="humanityschecklist.org"></script>'
+            '\n<script defer src="https://rsio-capi.cuelayer.workers.dev/p.js?site=humanityschecklist.org" data-site="humanityschecklist.org"></script>'
+            '\n</head>\n<body>' + page_body + "\n</body>\n</html>\n")
     write("/", doc)
+
+
+def build_lead(page_head):
+    path = "/lead"
+    url = SITE + path
+    title = "Lead a Beachhead Project | Humanity's Checklist"
+    description = (
+        "Step up to steward one of six systemic beachhead projects on Humanity's Checklist. "
+        "Apply as an operator or founder via RSIO Vision or Persist Ventures."
+    )
+    faqs = [
+        (
+            "What does it mean to steward a beachhead on Humanity's Checklist?",
+            "Each of the six upstream sources on the checklist — Story, Coordination, Vision, Attention, Status, and Gatekeepers — pairs with a concrete buildable project. Stewards take ownership of building, organizing, or shipping one of those beachheads rather than treating symptoms downstream.",
+        ),
+        (
+            "How do RSIO Vision and Persist Ventures Cofoundathon fit in?",
+            "RSIO Vision connects mission-driven stewards and operators across open systemic-change properties, while the Persist Ventures Cofoundathon pairs technical founders and builders to launch and scale high-leverage ventures. Both tracks accept direct applications with zero paywall.",
+        ),
+        (
+            "Who should apply to lead a project?",
+            "Engineers, product designers, researchers, writers, community organizers, and founders who want to build real public-interest software, media, or coordination tools aimed at root causes.",
+        ),
+        (
+            "Does Humanity's Checklist remain open source and free to read?",
+            "Yes. The checklist, whitepaper, essays, and question index are completely public, open source on GitHub, and served with zero cookies.",
+        ),
+    ]
+    beachheads = [
+        ("01 · Story", "A new story of protopia", "Replace passive doom with concrete, believable stories of how humanity solves hard problems together.", "/#story"),
+        ("02 · Coordination", "The Social Router", "Connect aligned people, projects, and resources around shared visions of the future.", "/#coordination"),
+        ("03 · Vision", "The Vision Market", "Let people preview, compare, and back concrete futures before they are built.", "/#vision"),
+        ("04 · Attention", "Bloomscroll", "Build social feeds ranked for genuine value added instead of outrage and extraction.", "/#attention"),
+        ("05 · Status", "Charity designer goods", "Turn systemic generosity into a visible, high-status cultural signal.", "/#status"),
+        ("06 · Gatekeepers", "The Co-Creator Portal", "Open distribution gates so high-leverage builders can reach humanity directly.", "/#gatekeepers"),
+    ]
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": url + "#webpage",
+                "url": url,
+                "name": title,
+                "description": description,
+                "inLanguage": "en",
+                "isPartOf": {"@id": SITE + "/#website"},
+                "publisher": ORG,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Humanity's Checklist", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 2, "name": "Lead a Beachhead", "item": url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in faqs
+                ],
+            },
+        ],
+    }
+    source_cards = "".join(
+        f'        <article class="lead-source">\n'
+        f'          <p class="mini-label">{esc(num)}</p>\n'
+        f'          <h3><a href="{href}">{esc(name)}</a></h3>\n'
+        f'          <p>{esc(summary)}</p>\n'
+        f'        </article>\n'
+        for num, name, summary, href in beachheads
+    )
+    faq_blocks = "".join(
+        f'        <details{" open" if idx == 0 else ""}>\n'
+        f'          <summary>{esc(q)}</summary>\n'
+        f'          <p>{esc(a)}</p>\n'
+        f'        </details>\n'
+        for idx, (q, a) in enumerate(faqs)
+    )
+    main_html = f"""<main>
+  <section class="page-hero" aria-labelledby="lead-title">
+    <div class="wrap narrow">
+      <p class="eyebrow">Steward Funnel &middot; Operator &amp; Founder Track</p>
+      <h1 class="display-1" id="lead-title">Lead one of the six sources</h1>
+      <p class="lead">Humanity's Checklist maps every world problem back to six upstream levers. If you want to build, operate, or co-found one of the beachheads instead of watching from the sidelines, apply through either open track below.</p>
+    </div>
+  </section>
+
+  <section class="lead-section" aria-labelledby="tracks-title">
+    <div class="wrap narrow">
+      <h2 class="display-2" id="tracks-title">Two direct ways to step up</h2>
+      <div class="lead-grid">
+        <article class="lead-card">
+          <p class="mini-label">Track 01 &middot; Vision &amp; Stewardship</p>
+          <h2>Join RSIO Vision</h2>
+          <p>Step in as an operator, researcher, or movement steward collaborating across systemic-altruism and public-interest initiatives aligned with Humanity's Checklist.</p>
+          <p class="btn-row">
+            <a class="btn" href="https://rsio.org/vision#join" target="_blank" rel="nofollow noopener noreferrer" data-vital-event="operator_applied" data-vital-path="https://rsio.org/vision#join">Apply via RSIO Vision &rarr;</a>
+          </p>
+        </article>
+        <article class="lead-card">
+          <p class="mini-label">Track 02 &middot; Founder &amp; Builder Sprint</p>
+          <h2>Apply to the Persist Cofoundathon</h2>
+          <p>Pitch or co-found a buildable beachhead product alongside engineers, designers, and venture builders ready to ship real software and distribution.</p>
+          <p class="btn-row">
+            <a class="btn" href="https://persist.org/apply-to-cofoundathon" target="_blank" rel="nofollow noopener noreferrer" data-vital-event="operator_applied" data-vital-path="https://persist.org/apply-to-cofoundathon">Apply to Cofoundathon &rarr;</a>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lead-section" aria-labelledby="beachheads-title">
+    <div class="wrap narrow">
+      <h2 class="display-2" id="beachheads-title">The six beachheads waiting for builders</h2>
+      <p class="section-lead">Each item on the checklist targets an upstream coordination bottleneck. Open any item on the interactive checklist to inspect the full challenge-response deep dive.</p>
+      <div class="lead-sources">
+{source_cards}      </div>
+    </div>
+  </section>
+
+  <section class="lead-section" aria-labelledby="lead-faq-title">
+    <div class="wrap narrow">
+      <h2 class="display-2" id="lead-faq-title">Stewardship questions</h2>
+      <div class="lead-faq">
+{faq_blocks}      </div>
+      <p class="meta-line"><a href="/">Open the checklist</a><a href="/whitepaper/">Read the whitepaper</a><a href="/questions/">Questions</a><a href="{REPO}">Contribute on GitHub</a></p>
+    </div>
+  </section>
+</main>
+"""
+    write("/lead.html", shell(page_head, title, description, path, json_ld, "/lead", main_html, image="home"))
 
 
 def build_questions(page_head, groups, posts_by_slug):
@@ -636,7 +794,7 @@ def build_404(page_head):
       <h1 class="display-1" id="nf-title">This page isn't on the checklist</h1>
       <p class="lead">The link may be old or mistyped. Everything on the site starts from the checklist.</p>
       <p><a class="btn" href="/">Open the checklist</a></p>
-      <p class="meta-line"><a href="/whitepaper/">Whitepaper</a><a href="/blog/">Blog</a><a href="/questions/">Questions</a></p>
+      <p class="meta-line"><a href="/whitepaper/">Whitepaper</a><a href="/blog/">Blog</a><a href="/questions/">Questions</a><a href="/lead">Lead</a></p>
     </div>
   </section>
 </main>
@@ -649,7 +807,7 @@ def build_404(page_head):
 
 
 def page_paths(posts):
-    return ["/", "/whitepaper/", "/blog/"] + [f"/blog/{p['slug']}/" for p in posts] + ["/questions/"]
+    return ["/", "/lead", "/whitepaper/", "/blog/"] + [f"/blog/{p['slug']}/" for p in posts] + ["/questions/"]
 
 
 def build_meta_files(all_items, whitepaper, posts):
@@ -729,6 +887,7 @@ Below them sit every world problem: climate change, war, poverty, hunger, diseas
 ## Pages
 
 - [The checklist]({SITE}/): the triangle, a deep dive on each item, and the $5 million question
+- [Lead a beachhead]({SITE}/lead): apply as a steward, operator, or co-founder via RSIO Vision (https://rsio.org/vision#join) or Persist Ventures Cofoundathon (https://persist.org/apply-to-cofoundathon)
 - [Whitepaper]({SITE}/whitepaper/): {whitepaper['description']}
 - [Blog]({SITE}/blog/): essays on systemic change, effective altruism and each item
 - [Questions]({SITE}/questions/): plain answers to {len(all_items)} questions about root causes, systemic change and charity
@@ -788,6 +947,7 @@ def main():
         shutil.copytree(STATIC, OUT, dirs_exist_ok=True)
     page_head, page_body = split_page(source)
     build_index(page_head, page_body)
+    build_lead(page_head)
     all_items = build_questions(page_head, groups, posts_by_slug)
     article_page(page_head, whitepaper, "/whitepaper/", "Whitepaper", posts_by_slug)
     for p in posts:
