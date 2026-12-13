@@ -28,7 +28,7 @@ CONTENT = ROOT / "content"
 DOMAIN = "humanityschecklist.org"
 SITE = f"https://{DOMAIN}"
 REPO = "https://github.com/theguysaccount/humanityschecklist"
-CALENDLY = "https://calendly.com/jackjay"
+CALENDLY = "https://meetful.com/jack"
 TELEGRAM = "https://t.me/web3wizard"
 TODAY = datetime.date.today().isoformat()
 # IndexNow (Bing, Yandex, Seznam, Naver, Yep): the key is public by design; engines
