@@ -449,6 +449,17 @@ input:focus-visible + .box-ui { outline: 3px solid var(--bloom); outline-offset:
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
 }
+.hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.faq-sec .faq-list { display: grid; gap: 12px; max-width: 72ch; }
+.faq-sec details { padding: 16px 18px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); }
+.faq-sec summary { cursor: pointer; font-family: var(--font-display); font-weight: 750; font-stretch: 82%; font-size: 1.15rem; line-height: 1.25; }
+.faq-sec details p { margin: 10px 0 0; color: var(--ink-2); }
+.sticky-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--card); border-top: 2px solid var(--bloom); padding: 10px 16px; box-shadow: var(--shadow); }
+.sticky-bar[hidden] { display: none; }
+.sticky-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.sticky-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sticky-close { background: transparent; border: 0; color: var(--ink-2); font-size: 1.25rem; cursor: pointer; padding: 4px 8px; }
+.site-foot { padding-bottom: 84px; }
 </style>
 
 <header class="site-head">
@@ -478,6 +489,11 @@ input:focus-visible + .box-ui { outline: 3px solid var(--bloom); outline-offset:
       <p class="eyebrow">A checklist for the human superorganism</p>
       <h1 class="display-1" id="hero-title">Six things to fix so we can fix everything else.</h1>
       <p class="lead">You can't solve every world problem one at a time. That's putting Band-Aids on an infection. The problems grow from a few sources inside humanity's collective superorganism. Fix a source and it stops spreading the disease. It starts healing everything downstream.</p>
+      <div class="hero-cta-row">
+        <a class="btn" href="/lead">Lead a beachhead</a>
+        <a class="btn btn-quiet" href="https://rsio.org/vision#join" target="_blank" rel="noopener noreferrer" data-vital-event="operator_applied">Join RSIO Vision &rarr;</a>
+        <a class="btn btn-quiet" href="https://persist.org/apply-to-cofoundathon" target="_blank" rel="noopener noreferrer" data-vital-event="operator_applied">Apply via Cofoundathon &rarr;</a>
+      </div>
     </div>
 
     <div class="wrap instrument" id="list">
@@ -609,6 +625,8 @@ input:focus-visible + .box-ui { outline: 3px solid var(--bloom); outline-offset:
           <p>Engineers, designers, organizers and storytellers: choose the item you were made for and help ship it.</p>
           <div class="copy-row">
             <a class="btn" href="/lead">Apply to lead a beachhead</a>
+            <a class="btn btn-quiet" href="https://persist.org/apply-to-cofoundathon" target="_blank" rel="noopener noreferrer" data-vital-event="operator_applied">Apply Cofoundathon</a>
+            <a class="btn btn-quiet" href="https://rsio.org/vision#join" target="_blank" rel="noopener noreferrer" data-vital-event="operator_applied">RSIO Vision</a>
           </div>
         </article>
         <article class="join-card">
@@ -639,7 +657,43 @@ input:focus-visible + .box-ui { outline: 3px solid var(--bloom); outline-offset:
       </div>
     </div>
   </section>
+
+  <section class="section faq-sec" id="faq" aria-labelledby="faq-title">
+    <div class="wrap stack">
+      <div class="section-head">
+        <p class="eyebrow">Direct answers</p>
+        <h2 class="display-2" id="faq-title">Checklist &amp; Stewardship FAQ</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>What are the six upstream sources on Humanity's Checklist?</summary>
+          <p>Humanity's Checklist identifies six root causes sitting above global problems: Story, Coordination, Vision, Attention, Status, and Gatekeepers — each paired with a concrete beachhead project.</p>
+        </details>
+        <details>
+          <summary>Why focus $5 million on systemic beachheads instead of individual symptoms?</summary>
+          <p>Working on downstream symptoms one at a time leaves the upstream generators running. Backing focused beachheads targets the shared coordination, vision, status, and attention loops that drive multiple problems at once.</p>
+        </details>
+        <details>
+          <summary>How can builders, operators, or co-founders step up to lead a beachhead?</summary>
+          <p>Visit the <a href="/lead">/lead Steward funnel</a> to review the six beachheads, register through RSIO Vision (<a href="https://rsio.org/vision#join" target="_blank" rel="noopener noreferrer" data-vital-event="operator_applied">rsio.org/vision#join</a>), or apply to launch a venture at Persist Ventures Cofoundathon (<a href="https://persist.org/apply-to-cofoundathon" target="_blank" rel="noopener noreferrer" data-vital-event="operator_applied">persist.org/apply-to-cofoundathon</a>).</p>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
+
+<aside class="sticky-bar" id="sticky-bar" aria-label="Steward application bar">
+  <div class="wrap">
+    <span><strong>Lead a Beachhead</strong> &middot; Six systemic projects open to stewards &amp; co-founders</span>
+    <div class="sticky-actions">
+      <a class="btn" href="/lead">View 6 Tracks</a>
+      <a class="btn btn-quiet" href="https://rsio.org/vision#join" target="_blank" rel="noopener noreferrer" data-vital-event="operator_applied">Join RSIO Vision</a>
+      <a class="btn btn-quiet" href="https://persist.org/apply-to-cofoundathon" target="_blank" rel="noopener noreferrer" data-vital-event="operator_applied">Cofoundathon</a>
+      <button type="button" class="sticky-close" id="sticky-close" aria-label="Dismiss steward bar">&times;</button>
+    </div>
+  </div>
+</aside>
+<script>(function(){var k="hc_steward_bar_closed",b=document.getElementById("sticky-bar"),x=document.getElementById("sticky-close");if(!b||!x)return;try{if(sessionStorage.getItem(k)==="1"){b.hidden=true;return;}}catch(e){}x.addEventListener("click",function(){b.hidden=true;try{sessionStorage.setItem(k,"1");}catch(e){}});})();</script>
 
 <footer class="site-foot">
   <div class="wrap foot-row">
