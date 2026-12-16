@@ -418,7 +418,7 @@ def build_index(page_head, page_body):
         ),
         (
             "How can builders, operators, or co-founders step up to lead a beachhead?",
-            "Visit the /lead Steward funnel to review the six beachheads, register through RSIO Vision (rsio.org/vision#join), or apply to launch a venture at Persist Ventures Cofoundathon (persist.org/apply-to-cofoundathon).",
+            "Visit the /lead Steward funnel to review the six beachheads, register through RSIO Vision (rsio.org/vision#join), or apply to launch a venture at Persist Cofoundathon (persist.org/apply-to-cofoundathon).",
         ),
     ]
     json_ld = {
@@ -458,7 +458,7 @@ def build_lead(page_head):
     title = "Lead a Beachhead Project | Humanity's Checklist"
     description = (
         "Step up to steward one of six systemic beachhead projects on Humanity's Checklist. "
-        "Apply as an operator or founder via RSIO Vision or Persist Ventures."
+        "Apply as an operator or founder via RSIO Vision or Persist."
     )
     faqs = [
         (
@@ -466,8 +466,8 @@ def build_lead(page_head):
             "Each of the six upstream sources on the checklist — Story, Coordination, Vision, Attention, Status, and Gatekeepers — pairs with a concrete buildable project. Stewards take ownership of building, organizing, or shipping one of those beachheads rather than treating symptoms downstream.",
         ),
         (
-            "How do RSIO Vision and Persist Ventures Cofoundathon fit in?",
-            "RSIO Vision connects mission-driven stewards and operators across open systemic-change properties, while the Persist Ventures Cofoundathon pairs technical founders and builders to launch and scale high-leverage ventures. Both tracks accept direct applications with zero paywall.",
+            "How do RSIO Vision and Persist Cofoundathon fit in?",
+            "RSIO Vision connects mission-driven stewards and operators across open systemic-change properties, while the Persist Cofoundathon pairs technical founders and builders to launch and scale high-leverage ventures. Both tracks accept direct applications with zero paywall.",
         ),
         (
             "Who should apply to lead a project?",
@@ -905,7 +905,7 @@ Below them sit every world problem: climate change, war, poverty, hunger, diseas
 ## Pages
 
 - [The checklist]({SITE}/): the triangle, a deep dive on each item, and the $5 million question
-- [Lead a beachhead]({SITE}/lead): apply as a steward, operator, or co-founder via RSIO Vision (https://rsio.org/vision#join) or Persist Ventures Cofoundathon (https://persist.org/apply-to-cofoundathon)
+- [Lead a beachhead]({SITE}/lead): apply as a steward, operator, or co-founder via RSIO Vision (https://rsio.org/vision#join) or Persist Cofoundathon (https://persist.org/apply-to-cofoundathon)
 - [Whitepaper]({SITE}/whitepaper/): {whitepaper['description']}
 - [Blog]({SITE}/blog/): essays on systemic change, effective altruism and each item
 - [Questions]({SITE}/questions/): plain answers to {len(all_items)} questions about root causes, systemic change and charity
