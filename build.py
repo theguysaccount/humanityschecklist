@@ -407,6 +407,20 @@ def build_index(page_head, page_body):
         "Every world problem traces to six root causes. Humanity's Checklist pairs each with a "
         "buildable beachhead: what if $5 million could flip all six?"
     )
+    home_faqs = [
+        (
+            "What are the six upstream sources on Humanity's Checklist?",
+            "Humanity's Checklist identifies six root causes sitting above global problems: Story, Coordination, Vision, Attention, Status, and Gatekeepers — each paired with a concrete beachhead project.",
+        ),
+        (
+            "Why focus $5 million on systemic beachheads instead of individual symptoms?",
+            "Working on downstream symptoms one at a time leaves the upstream generators running. Backing focused beachheads targets the shared coordination, vision, status, and attention loops that drive multiple problems at once.",
+        ),
+        (
+            "How can builders, operators, or co-founders step up to lead a beachhead?",
+            "Visit the /lead Steward funnel to review the six beachheads, register through RSIO Vision (rsio.org/vision#join), or apply to launch a venture at Persist Ventures Cofoundathon (persist.org/apply-to-cofoundathon).",
+        ),
+    ]
     json_ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -418,6 +432,10 @@ def build_index(page_head, page_body):
              "thumbnailUrl": [VIDEO["poster"], SITE + "/og/home.png"], "contentUrl": VIDEO["url"],
              "uploadDate": "2026-10-26", "duration": f"PT{VIDEO['seconds']}S", "width": VIDEO["width"],
              "height": VIDEO["height"], "publisher": ORG},
+            {"@type": "BreadcrumbList",
+             "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Humanity's Checklist", "item": SITE + "/"}]},
+            {"@type": "FAQPage",
+             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in home_faqs]},
             {"@type": "WebPage", "url": SITE + "/",
              "name": "Humanity's Checklist: six things to fix so we can fix everything else",
              "isPartOf": {"@id": SITE + "/#website"},
